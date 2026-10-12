@@ -36,6 +36,16 @@
             "output": 8192
           }
         },
+        "qwen3.8-27b": {
+          "name": "Qwen3.8-27B 64K",
+          "attachment": true,
+          "reasoning": true,
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
         "glm-4.7-flash": {
           "name": "GLM-4.7-Flash 64K",
           "attachment": false,

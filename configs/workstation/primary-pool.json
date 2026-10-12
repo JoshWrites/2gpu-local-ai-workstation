@@ -36,6 +36,15 @@
       "dram_required_mb": 44000,
       "expected_load_seconds": 200,
       "expected_gen_tok_per_sec": 30
+    },
+    "qwen3.8-27b": {
+      "display_name": "Qwen3.8-27B 64K",
+      "description": "Dense 27B generalist + coding/agent model with VISION (images/video), thinking on by default, Apache 2.0; fully GPU-resident. vram and tok/s are UNMEASURED estimates",
+      "context_tokens": 65536,
+      "vram_required_mb": 21000,
+      "dram_required_mb": 0,
+      "expected_load_seconds": 20,
+      "expected_gen_tok_per_sec": 35
     }
   },
   "_notes": {
