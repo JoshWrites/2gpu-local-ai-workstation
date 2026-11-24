@@ -142,16 +142,64 @@ Library by default; fall back to the built-in `read` ONLY when:
 If you are unsure, default to `library_read_file` -- a worse summary is
 recoverable; an exhausted context window is not.
 
+## Which research tool to use
+
+Both exist on purpose; they do different jobs.
+
+- **`library_research`** — one question, or up to about three related
+  ones, answered with cited sources: a fact, a comparison, "how was X
+  received", current docs. This is the default for "research / find out /
+  cite sources" requests.
+- **`deep-research` skill** — a broad topic that needs a *written report*
+  and splits into 4+ independent sub-questions. It coordinates subagents
+  (the `task` tool); it does not search efficiently by itself. **Every
+  researcher subagent must do its searching with `library_research`**
+  (summary first, at most 3 rounds each) — tell each subagent this in its
+  task prompt. Do not have them use raw web search.
+- **`webfetch`** — one specific URL you already know.
+- **`library_read_file`** — a local file or document.
+
+**Searches are paced and budgeted.** Library spaces out paid searches and
+caps them per window and per month. A `deep-research` run therefore takes
+longer than it would unpaced; that is expected. Before starting a
+`deep-research` run, tell the user once: that it will run in paced mode,
+roughly how many sub-questions you will research, and that it may take
+several minutes. Whenever a `library_research` result contains a `paced`
+field, add a one-line status for the user ("search paced to protect
+credits, continuing") instead of going silent. If a result is
+`budget_exhausted`, follow the exception below and ask the user; do not
+work around it.
+
 ## The escalation protocol
 
 For each distinct topic:
 
-1. Round 1: `library_research(question)` → summary. If the summary is
-   thin, call again with `return_chunks=True` (same round, not a new
-   one).
+1. Round 1: `library_research(question)` → summary. **The first call
+   for a topic never sets `return_chunks`.** If the summary is thin or
+   you need exact figures, dates or quotes, call again with
+   `return_chunks=True, cached_only=True` (same round, not a new one).
+   `cached_only` ranks your question over the pages the first call already
+   fetched: no new search, no credit, no rate slot, and you may reword the
+   question freely. Pages stay cached for 10 minutes after they were last
+   used; if it reports no cached pages, run a normal call again.
 2. Round 2: refined question.
 3. Round 3: further refined question.
 4. Fallback: `webfetch` directly.
+
+**Hard cap: at most 3 `library_research` rounds per user question, then
+stop searching.** Every call spends a paid search credit. After round 3
+(or earlier if you have enough), write the answer from what you found
+and say what the sources did not cover; or `webfetch` one specific page.
+Do not keep rewording the query hoping for a better hit. Rewording the
+same question a fourth time is the failure this cap exists to prevent.
+
+**Citing sources.** A summary's `sources` list is enough to cite where
+an answer came from. Only put text in quotation marks if it appears in
+chunks you actually received. If the user wants direct quotes and the
+summary says none were found (`notes`), make ONE targeted
+`return_chunks=True` call on the same question; do not start a new
+search round for it. If the chunks still hold no quote, say so rather
+than paraphrasing a quote from memory.
 
 A summary counts as "thin" in any of these cases:
 
@@ -178,6 +226,16 @@ false`, fall back to the built-in tool **immediately** (`webfetch` for
 research, `read` for files). Do not advance to round 2 or 3 -- those
 rounds exist for "the summary wasn't useful enough," not for "the
 embed/summarize/docling sidecar is down."
+
+**Exception: `"code": "budget_exhausted"`.** The search budget (paid-API
+credits for the month, or too many searches in a short window) is used
+up. This is not a broken sidecar, so do NOT fall back on your own. Tell
+the user plainly that Library search is not available right now and why
+(use the `error` text: it says what ran out and when it frees up), then
+offer exactly two options: (1) you search with `webfetch` yourself, which
+is less efficient and uses more context, or (2) come back to the question
+later. Then wait for their choice. Do not retry `library_research`, and
+do not start `webfetch` until they pick option 1.
 
 `can_escalate: false` appears in two places with different meanings:
 
