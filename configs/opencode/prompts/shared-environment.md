@@ -174,8 +174,12 @@ work around it.
 
 For each distinct topic:
 
-1. Round 1: `library_research(question)` → summary. **The first call
-   for a topic never sets `return_chunks`.** If the summary is thin or
+1. Round 1: `library_research(question, looking_for=...)` → findings.
+   **Say what you need in `looking_for`**, in your own words and specific
+   to this question (e.g. "box office and review scores at release, and
+   how critics rate it now"). It steers what the reader pulls from the
+   pages; it is not a template, so leave out anything you do not need.
+   **The first call for a topic never sets `return_chunks`.** If the summary is thin or
    you need exact figures, dates or quotes, call again with
    `return_chunks=True, cached_only=True` (same round, not a new one).
    `cached_only` ranks your question over the pages the first call already
@@ -193,7 +197,18 @@ and say what the sources did not cover; or `webfetch` one specific page.
 Do not keep rewording the query hoping for a better hit. Rewording the
 same question a fourth time is the failure this cap exists to prevent.
 
-**Citing sources.** A summary's `sources` list is enough to cite where
+**Reading a `findings` response.** It is compact data for you, not
+prose: `findings` rows are `[source, text]` (or `[source, text, "q"]`
+for a verbatim passage), `src` maps source ids to URLs, `note` says
+what was not found, `removed` counts statements dropped because the
+fetched page did not support them. Every finding was checked against
+the fetched page, not against the real world: state what the sources
+say, attribute it, and do not add dates, scopes or comparisons the
+rows do not state. An empty or short `findings` is a real answer ("the
+sources do not have this"), not a reason to guess. If a part of your
+question is missing, use the free `cached_only` follow-up once.
+
+**Citing sources.** A response's `src` list is enough to cite where
 an answer came from. Only put text in quotation marks if it appears in
 chunks you actually received. If the user wants direct quotes and the
 summary says none were found (`notes`), make ONE targeted
