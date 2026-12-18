@@ -1,0 +1,46 @@
+A+cache+plain ctx=524288 cache=9857MiB free7900=189MiB free5700=2638MiB gtt_added=0MiB ram_avail=52G
+  cold gen=59t/s read=889t/s (18138 tok)
+  warm gen=61t/s read=872t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=174570 read=265t/s gen=35t/s found=True wall=671s
+  after: free7900=234MiB oom_lines=0 alive=True
+B+cache+plain ctx=524288 cache=8244MiB free7900=520MiB free5700=2638MiB gtt_added=-4MiB ram_avail=46G
+  cold gen=65t/s read=1474t/s (18138 tok)
+  warm gen=68t/s read=1567t/s (18138 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=33
+  depth: prompt=174569 read=912t/s gen=45t/s found=True wall=195s
+  after: free7900=238MiB oom_lines=0 alive=True
+A+cache+plain ctx=786432 cache=5047MiB free7900=484MiB free5700=2638MiB gtt_added=-169MiB ram_avail=44G
+  cold gen=50t/s read=686t/s (18137 tok)
+  warm gen=51t/s read=709t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=174570 read=420t/s gen=31t/s found=True wall=423s
+  after: free7900=2137MiB oom_lines=0 alive=True
+B+cache+plain ctx=786432 cache=2535MiB free7900=612MiB free5700=2638MiB gtt_added=-4MiB ram_avail=45G
+  cold gen=62t/s read=1160t/s (18138 tok)
+  warm gen=63t/s read=1231t/s (18138 tok)
+  images=10/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=174570 read=777t/s gen=40t/s found=True wall=226s
+  after: free7900=155MiB oom_lines=0 alive=True
+A+cache+plain ctx=1048576 cache=102MiB free7900=591MiB free5700=2638MiB gtt_added=-57MiB ram_avail=44G
+  cold gen=22t/s read=583t/s (18138 tok)
+  warm gen=22t/s read=607t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=33
+  depth: prompt=174570 read=474t/s gen=19t/s found=True wall=374s
+  after: free7900=181MiB oom_lines=0 alive=True
+B+cache+plain ctx=1048576 cache=459MiB free7900=583MiB free5700=2638MiB gtt_added=-4MiB ram_avail=40G
+  cold gen=21t/s read=631t/s (18138 tok)
+  warm gen=49t/s read=714t/s (18138 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=174570 read=547t/s gen=36t/s found=True wall=321s
+  after: free7900=218MiB oom_lines=0 alive=True
+A+cache+mtp ctx=524288 cache=6585MiB free7900=491MiB free5700=2638MiB gtt_added=-4MiB ram_avail=44G
+
+[killed]
+Terminated

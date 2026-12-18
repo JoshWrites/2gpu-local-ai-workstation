@@ -1,0 +1,6 @@
+{"setup": "standard", "kind": "code", "task": "evaluate", "rep": 1, "result": "PASS", "seconds": 116, "tokens": 5794}
+{"setup": "standard", "kind": "code", "task": "compare_semver", "rep": 1, "result": "PASS", "seconds": 61, "tokens": 2972}
+{"setup": "standard", "kind": "code", "task": "subtract_intervals", "rep": 1, "result": "PASS", "seconds": 29, "tokens": 1496}
+{"setup": "standard", "kind": "code", "task": "run_cache", "rep": 1, "result": "FAIL case 0 IndexError: list index out of range args=(1, [['get', 'c', 0], ['get', 'c', 1], ['set', 'c', 55, 5, 2], ['get', 'b', 7], ['get', 'c', 8], ['get', 'e', 8], ['get', 'e', 10], ['get', 'b', 11],", "seconds": 30, "tokens": 1551}
+{"setup": "standard", "kind": "code", "task": "wrap", "rep": 1, "result": "FAIL case 0 args=('g  bcedbc cefbeebcf eebbbfabg  adcaef\\na caf\\nfe beefgcgab bfggefbcedebab  b ecbdca\\n\\nf', 10) want='g bcedbc\\ncefbeebcf\\neebbbfabg\\nadcaef a\\ncaf fe\\nbeefgcgab got='g bcedbc\\ncefbeebcf\\neebbbfabg adcaef a caf fe\\nbeefgcgab\\n", "seconds": 75, "tokens": 3795}
+{"setup": "standard", "kind": "code", "task": "next_run", "rep": 1, "result": "FAIL case 0 args=('0-52 6,11 * * *', '2027-07-09 17:40') want='2027-07-10 06:00' got='2027-07-10 06:01'", "seconds": 156, "tokens": 6676}

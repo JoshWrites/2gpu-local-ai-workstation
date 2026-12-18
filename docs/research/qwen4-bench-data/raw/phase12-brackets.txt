@@ -1,0 +1,140 @@
+IQ4_XS no-cache ncmoe=14 ctx=393216 cache=MiB free7900=755MiB gtt_added=0MiB
+  cold gen=59t/s read=1936t/s (18138 tok)
+  warm gen=59t/s read=2000t/s (18138 tok)
+  code gen=54t/s drafted=None accepted=None
+  images=9/12
+  depth: prompt=174569 read=1147t/s gen=36t/s found=True wall=154s
+IQ4_XS+cache draft=none ctx=393216 cache=10074MiB free7900=1607MiB gtt_added=0MiB
+  cold gen=66t/s read=1629t/s (18138 tok)
+  warm gen=69t/s read=1734t/s (18138 tok)
+  code gen=69t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=1051t/s gen=49t/s found=True wall=170s
+IQ4_XS+cache draft=mtp2 ctx=393216 cache=6134MiB free7900=1457MiB gtt_added=0MiB
+  cold gen=79t/s read=1305t/s (18138 tok)
+  warm gen=81t/s read=1336t/s (18136 tok)
+  code gen=89t/s drafted=491 accepted=353
+  images=12/12
+  depth: prompt=174570 read=853t/s gen=52t/s found=True wall=206s
+   
+IQ4_XS+cache draft=dflash2 ctx=393216: DOES NOT LOAD [37011] 0.00.485.487 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[37011] 0.00.513.935 W operator(): failed to measure the memory use: failed to create llama_context from model
+[37011] 0.00.847.024 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [37011] 0.00.485.487 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[37011] 0.00.847.024 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+Q4_K_M+cache draft=none ctx=393216 cache=11141MiB free7900=1394MiB gtt_added=-16MiB
+  cold gen=51t/s read=976t/s (18137 tok)
+  warm gen=53t/s read=1033t/s (18138 tok)
+  code gen=53t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=731t/s gen=46t/s found=True wall=242s
+Q4_K_M+cache draft=mtp2 ctx=393216 cache=8635MiB free7900=1358MiB gtt_added=0MiB
+  cold gen=69t/s read=814t/s (18138 tok)
+  warm gen=77t/s read=835t/s (18137 tok)
+  code gen=82t/s drafted=520 accepted=338
+  images=11/12
+  depth: prompt=174570 read=607t/s gen=49t/s found=True wall=292s
+   
+Q4_K_M+cache draft=dflash2 ctx=393216: DOES NOT LOAD [50687] 0.00.478.449 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[50687] 0.00.505.725 W operator(): failed to measure the memory use: failed to create llama_context from model
+[50687] 0.00.830.323 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [50687] 0.00.478.449 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[50687] 0.00.830.323 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+IQ4_XS no-cache ncmoe=36 ctx=786432 cache=MiB free7900=1314MiB gtt_added=0MiB
+  cold gen=35t/s read=1134t/s (18137 tok)
+  warm gen=31t/s read=1206t/s (18138 tok)
+  code gen=29t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=830t/s gen=30t/s found=True wall=213s
+IQ4_XS+cache draft=none ctx=786432 cache=1527MiB free7900=1451MiB gtt_added=0MiB
+  cold gen=61t/s read=1154t/s (18138 tok)
+  warm gen=61t/s read=1189t/s (18138 tok)
+  code gen=62t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=834t/s gen=46t/s found=True wall=215s
+IQ4_XS+cache draft=mtp2 ctx=786432: DOES NOT LOAD [51049] 0.01.487.674 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[51049] 0.04.642.904 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 8160.00 MiB on device 0: cudaMalloc failed: out of memory
+[51049] 0.04.642.908 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 8556380160
+   
+IQ4_XS+cache draft=dflash2 ctx=786432: DOES NOT LOAD [51849] 0.00.508.680 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[51849] 0.00.535.826 W operator(): failed to measure the memory use: failed to create llama_context from model
+[51849] 0.00.894.531 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [51849] 0.00.508.680 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[51849] 0.00.894.531 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+Q4_K_M+cache draft=none ctx=786432 cache=3922MiB free7900=1384MiB gtt_added=0MiB
+  cold gen=48t/s read=699t/s (18138 tok)
+  warm gen=47t/s read=719t/s (18138 tok)
+  code gen=49t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=564t/s gen=35t/s found=True wall=312s
+Q4_K_M+cache draft=mtp2 ctx=786432: DOES NOT LOAD [41247] 0.01.964.775 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+[41247] 0.05.460.825 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 8160.00 MiB on device 0: cudaMalloc failed: out of memory
+[41247] 0.05.460.830 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 8556380160
+   
+Q4_K_M+cache draft=dflash2 ctx=786432: DOES NOT LOAD [41587] 0.00.487.144 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[41587] 0.00.514.196 W operator(): failed to measure the memory use: failed to create llama_context from model
+[41587] 0.00.867.262 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [41587] 0.00.487.144 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[41587] 0.00.867.262 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+IQ4_XS no-cache ncmoe=40 ctx=1048576 cache=MiB free7900=841MiB gtt_added=0MiB
+  cold gen=32t/s read=695t/s (18138 tok)
+  warm gen=31t/s read=712t/s (18137 tok)
+  code gen=30t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=566t/s gen=29t/s found=True wall=310s
+IQ4_XS+cache draft=none ctx=1048576: DOES NOT LOAD [33613] 0.00.873.474 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[33613] 0.04.008.766 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 10880.00 MiB on device 0: cudaMalloc failed: out of memory
+[33613] 0.04.008.770 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 11408506880
+IQ4_XS+cache draft=mtp2 ctx=1048576: DOES NOT LOAD [46763] 0.01.594.381 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[46763] 0.04.765.276 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 10880.00 MiB on device 0: cudaMalloc failed: out of memory
+[46763] 0.04.765.280 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 11408506880
+   
+IQ4_XS+cache draft=dflash2 ctx=1048576: DOES NOT LOAD [60801] 0.00.504.362 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[60801] 0.00.531.771 W operator(): failed to measure the memory use: failed to create llama_context from model
+[60801] 0.00.901.220 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [60801] 0.00.504.362 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[60801] 0.00.901.220 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+Q4_K_M+cache draft=none ctx=1048576: DOES NOT LOAD [41873] 0.00.879.771 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+[41873] 0.04.344.506 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 10880.00 MiB on device 0: cudaMalloc failed: out of memory
+[41873] 0.04.344.509 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 11408506880
+Q4_K_M+cache draft=mtp2 ctx=1048576: DOES NOT LOAD [47517] 0.01.540.699 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+[47517] 0.05.042.961 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 10880.00 MiB on device 0: cudaMalloc failed: out of memory
+[47517] 0.05.042.965 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 11408506880
+   
+Q4_K_M+cache draft=dflash2 ctx=1048576: DOES NOT LOAD [38711] 0.00.499.851 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[38711] 0.00.526.877 W operator(): failed to measure the memory use: failed to create llama_context from model
+[38711] 0.00.899.158 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+   [38711] 0.00.499.851 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+[38711] 0.00.899.158 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+DONE brackets
+VULKAN IQ4_XS+cache ctx=393216: DOES NOT LOAD [42963] ggml_vulkan: Device memory allocation of size 4473716736 failed.
+[42963] ggml_vulkan: Requested buffer size exceeds device buffer size limit: ErrorOutOfDeviceMemory
+[42963] 0.02.964.201 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 4473716736
+VULKAN Q4_K_M+cache ctx=393216 cache=13334MiB free7900=978MiB gtt_added=249MiB
+  cold gen=46t/s read=750t/s (18138 tok)
+  warm gen=52t/s read=770t/s (18138 tok)
+  code gen=51t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=731t/s gen=44t/s found=True wall=241s
+VULKAN IQ4_XS no-cache ncmoe=12 ctx=393216 cache=MiB free7900=2337MiB gtt_added=483MiB
+  cold gen=49t/s read=1421t/s (18138 tok)
+  warm gen=48t/s read=1573t/s (18138 tok)
+  code gen=48t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=1432t/s gen=48t/s found=True wall=124s
+VULKAN IQ4_XS+cache ctx=786432 cache=6282MiB free7900=985MiB gtt_added=879MiB
+  cold gen=38t/s read=927t/s (18138 tok)
+  warm gen=38t/s read=938t/s (18138 tok)
+  code gen=38t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=665t/s gen=31t/s found=True wall=265s
+VULKAN Q4_K_M+cache ctx=786432 cache=7385MiB free7900=977MiB gtt_added=447MiB
+  cold gen=34t/s read=509t/s (18138 tok)
+  warm gen=36t/s read=520t/s (18138 tok)
+  code gen=40t/s drafted=None accepted=None
+  images=10/12
+  depth: prompt=174570 read=502t/s gen=32t/s found=True wall=350s
+VULKAN IQ4_XS no-cache ctx=786432: DOES NOT FIT up to ncmoe=48
+DONE vulkan
+
+[exited with code 0]

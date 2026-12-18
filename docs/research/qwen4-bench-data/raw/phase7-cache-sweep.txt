@@ -1,0 +1,27 @@
+A cache+2gpu cache=11047MiB free7900=43MiB free5700=1468MiB gtt_added=195MiB
+  cold gen=40t/s read=788t/s (18138 tok)
+  warm gen=5t/s read=876t/s (18137 tok)
+  depth: prompt=174570 read=654t/s gen=5t/s found=True wall=288s
+A cache-1GB cache=8833MiB free7900=1465MiB free5700=8086MiB gtt_added=0MiB
+  cold gen=58t/s read=828t/s (18137 tok)
+  warm gen=60t/s read=845t/s (18137 tok)
+  depth: prompt=174570 read=633t/s gen=39t/s found=True wall=277s
+A cache-2GB cache=7809MiB free7900=2112MiB free5700=8086MiB gtt_added=-20MiB
+  cold gen=56t/s read=775t/s (18138 tok)
+  warm gen=56t/s read=786t/s (18138 tok)
+  depth: prompt=174570 read=603t/s gen=36t/s found=True wall=292s
+B cache+2gpu cache=10441MiB free7900=111MiB free5700=2019MiB gtt_added=10917MiB
+  cold gen=7t/s read=1207t/s (18138 tok)
+  warm gen=43t/s read=1368t/s (18138 tok)
+  depth: prompt=174570 read=866t/s gen=6t/s found=True wall=224s
+B cache-1GB cache=7220MiB free7900=1370MiB free5700=8086MiB gtt_added=10MiB
+  cold gen=65t/s read=1385t/s (18138 tok)
+  warm gen=66t/s read=1464t/s (18138 tok)
+  depth: prompt=174570 read=902t/s gen=42t/s found=True wall=195s
+B cache-2GB cache=6196MiB free7900=2099MiB free5700=8086MiB gtt_added=-31MiB
+  cold gen=65t/s read=1328t/s (18138 tok)
+  warm gen=67t/s read=1396t/s (18138 tok)
+  depth: prompt=174570 read=915t/s gen=47t/s found=True wall=195s
+DONE decide
+
+[exited with code 0]

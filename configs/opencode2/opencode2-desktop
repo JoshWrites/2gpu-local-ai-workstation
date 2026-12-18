@@ -1,0 +1,6 @@
+#!/bin/sh
+# OpenCode desktop app against the 2-GPU llama stack, with the opencode2 config.
+systemctl start llama-primary-router.service llama-secondary.service llama-embed.service
+export OPENCODE_CONFIG_DIR="$HOME/.config/opencode2"
+export OPENCODE_DISABLE_AUTOUPDATE=1
+exec /usr/bin/opencode "$@"

@@ -1,0 +1,9 @@
+qwen4-fast images=24/24 median=3s secondary_timings=24
+qwen4-fast library=3/3 used_tool=True 8s
+qwen4-fast edit_and_shell=ok 5s d · qwen4-fast [0m← [0mWrite hello.py Created file successfully: hello.py > build · qwen4-fast [0m$ [0mpython3 hello.py hello > build · qwen4-fast
+qwen4-long images=12/12 median=3s secondary_timings=12
+qwen4-long library=3/3 used_tool=True 5s
+qwen4-long edit_and_shell=ok 6s d · qwen4-long [0m← [0mWrite hello.py Created file successfully: hello.py > build · qwen4-long [0m$ [0mpython3 hello.py hello > build · qwen4-long
+DONE e2e
+
+[exited with code 0]

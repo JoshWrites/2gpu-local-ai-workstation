@@ -1,0 +1,8 @@
+loaded free7900 460
+  2gpu gen=26t/s read=600t/s (18138 tok)
+  images=10/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=397 gen=6 found=True
+alive True free7900 244
+
+[exited with code 0]

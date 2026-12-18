@@ -1,0 +1,49 @@
+A+2GPU ctx=131072 offloaded=12 (5700XT 12, CPU 0; baseline CPU 12) free7900=2772MiB free5700=2396MiB gtt_added=0MiB
+  2gpu gen=56t/s read=1502t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=85895 read=1213t/s gen=48t/s found=True wall=74s
+A+2GPU ctx=262144 offloaded=14 (5700XT 14, CPU 0; baseline CPU 14) free7900=1282MiB free5700=1468MiB gtt_added=0MiB
+  2gpu gen=52t/s read=1376t/s (18138 tok)
+  images=10/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174569 read=906t/s gen=42t/s found=True wall=195s
+A+2GPU ctx=524288 offloaded=24 (5700XT 14, CPU 10; baseline CPU 24) free7900=1326MiB free5700=1468MiB gtt_added=0MiB
+  2gpu gen=41t/s read=928t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=694t/s gen=34t/s found=True wall=256s
+A+2GPU ctx=786432 offloaded=32 (5700XT 14, CPU 18; baseline CPU 32) free7900=932MiB free5700=1468MiB gtt_added=0MiB
+  2gpu gen=31t/s read=720t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=573t/s gen=26t/s found=True wall=309s
+A+2GPU ctx=1048576: DOES NOT LOAD ncmoe=48 k=14 
+B+2GPU ctx=131072 offloaded=2 (5700XT 2, CPU 0; baseline CPU 2) free7900=1520MiB free5700=7011MiB gtt_added=0MiB
+  2gpu gen=77t/s read=3050t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=85896 read=2074t/s gen=66t/s found=True wall=44s
+B+2GPU ctx=262144 offloaded=8 (5700XT 8, CPU 0; baseline CPU 8) free7900=1084MiB free5700=4515MiB gtt_added=0MiB
+  2gpu gen=65t/s read=2202t/s (18138 tok)
+  images=9/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=1224t/s gen=45t/s found=True wall=148s
+B+2GPU ctx=524288 offloaded=22 (5700XT 14, CPU 8; baseline CPU 22) free7900=1205MiB free5700=2019MiB gtt_added=0MiB
+  2gpu gen=48t/s read=1382t/s (18138 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=930t/s gen=38t/s found=True wall=193s
+B+2GPU ctx=786432 offloaded=36 (5700XT 14, CPU 22; baseline CPU 36) free7900=2749MiB free5700=2019MiB gtt_added=0MiB
+  2gpu gen=29t/s read=1053t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174568 read=778t/s gen=30t/s found=True wall=228s
+B+2GPU ctx=1048576 offloaded=40 (5700XT 14, CPU 26; baseline CPU 40) free7900=795MiB free5700=2140MiB gtt_added=0MiB
+  2gpu gen=28t/s read=682t/s (18138 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=0
+  depth: prompt=174570 read=552t/s gen=28t/s found=True wall=323s
+DONE 2gpu
+
+[exited with code 0]

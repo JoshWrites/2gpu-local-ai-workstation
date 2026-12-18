@@ -1,0 +1,27 @@
+FINAL 400K ub=4096 t=12 cache=7573MiB free7900=1183MiB gtt_added=0MiB
+  cold gen=58t/s read=1717t/s (18138 tok)
+  warm gen=60t/s read=1811t/s (18138 tok)
+  code gen=61t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=1147t/s gen=39t/s found=True wall=154s
+FINAL 400K ub=4096 t=12 +mtp2 cache=767MiB free7900=1057MiB gtt_added=0MiB
+  cold gen=36t/s read=1413t/s (18138 tok)
+  warm gen=31t/s read=1487t/s (18138 tok)
+  code gen=41t/s drafted=484 accepted=356
+  images=12/12
+  depth: prompt=174570 read=984t/s gen=30t/s found=True wall=180s
+FINAL 768K ub=1024 t=12 cache=3906MiB free7900=1331MiB gtt_added=1MiB
+  cold gen=49t/s read=705t/s (18138 tok)
+  warm gen=49t/s read=719t/s (18137 tok)
+  code gen=52t/s drafted=None accepted=None
+  images=9/12
+  depth: prompt=174570 read=569t/s gen=35t/s found=True wall=309s
+  FINAL 400K turn 1: prompt=127386 reread=127386 reused=0 wall=111s
+  FINAL 400K turn 2: prompt=127486 reread=18 reused=127468 wall=2s
+  FINAL 400K turn 3: prompt=127579 reread=20 reused=127559 wall=5s
+  FINAL 400K turn 4: prompt=132887 reread=5097 reused=127790 wall=7s
+  FINAL 400K turn 5: prompt=132920 reread=19 reused=132901 wall=1s
+   1 [37967] 0.03.448.125 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+DONE final
+
+[exited with code 0]

@@ -1,0 +1,6 @@
+{"label": "A", "setup": "standard", "seconds": 1283, "tokens": 59347, "gen_tps": 46, "finish": "stop", "lines": 543, "syntax_ok": true}
+{"label": "D", "setup": "standard", "seconds": 886, "tokens": 40991, "gen_tps": 46, "finish": "stop", "lines": 634, "syntax_ok": true}
+{"label": "B", "setup": "standard", "seconds": 1259, "tokens": 57880, "gen_tps": 46, "finish": "stop", "lines": 626, "syntax_ok": true}
+{"label": "E", "setup": "reddit", "seconds": 825, "tokens": 49148, "gen_tps": 60, "finish": "stop", "lines": 596, "syntax_ok": true}
+{"label": "C", "setup": "reddit", "seconds": 823, "tokens": 48660, "gen_tps": 59, "finish": "stop", "lines": 634, "syntax_ok": true}
+{"label": "F", "setup": "reddit", "seconds": 871, "tokens": 52190, "gen_tps": 60, "finish": "stop", "lines": 648, "syntax_ok": true}

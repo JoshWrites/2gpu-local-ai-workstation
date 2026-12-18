@@ -1,0 +1,45 @@
+A ctx=524288 ncmoe=24 kv=GPU vram_free=964MiB gtt_added=0MiB ram_avail=35G
+   
+  plain gen=34t/s read=903t/s (18137 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=345996 read=308t/s gen=25t/s found=True wall=1127s ram_avail=37G
+A ctx=786432 ncmoe=32 kv=GPU vram_free=1046MiB gtt_added=-4MiB ram_avail=38G
+   
+  plain gen=31t/s read=696t/s (18137 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=524804 read=241t/s gen=2t/s found=True wall=2211s ram_avail=38G
+A ctx=1048576 ncmoe=40 kv=GPU vram_free=969MiB gtt_added=1MiB ram_avail=41G
+   
+  plain gen=26t/s read=583t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=714684 read=298t/s gen=11t/s found=True wall=2408s ram_avail=39G
+B ctx=262144 ncmoe=8 kv=GPU vram_free=1443MiB gtt_added=0MiB ram_avail=38G
+   
+  plain gen=68t/s read=2265t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=33
+  depth: prompt=174569 read=1261t/s gen=50t/s found=True wall=140s ram_avail=38G
+B ctx=524288 ncmoe=22 kv=GPU vram_free=1343MiB gtt_added=0MiB ram_avail=39G
+   
+  plain gen=50t/s read=1566t/s (18137 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=345996 read=714t/s gen=34t/s found=True wall=487s ram_avail=40G
+B ctx=786432 ncmoe=36 kv=GPU vram_free=1521MiB gtt_added=0MiB ram_avail=40G
+   
+  plain gen=35t/s read=1169t/s (18138 tok)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=39
+  depth: prompt=524803 read=490t/s gen=22t/s found=True wall=1075s ram_avail=40G
+B ctx=1048576 ncmoe=36 kv=CPU vram_free=10081MiB gtt_added=-14MiB ram_avail=39G
+   
+  plain gen=2t/s read=857t/s (18138 tok)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=714684 read=346t/s gen=1t/s found=True wall=2536s ram_avail=40G
+DONE both configs
+
+[exited with code 0]

@@ -1,0 +1,49 @@
+A+MTP ctx=131072 ncmoe=12 (no-MTP run used 12) vram_free=1856MiB gtt_added=0MiB
+  mtp gen prose=62t/s (228/370) code=68t/s (257/341)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=85896 read=1145t/s gen=60t/s drafted=74 accepted=62 found=True wall=77s
+A+MTP ctx=262144 ncmoe=16 (no-MTP run used 14) vram_free=828MiB gtt_added=1MiB
+  mtp gen prose=59t/s (249/349) code=59t/s (247/352)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=39
+  depth: prompt=174569 read=700t/s gen=46t/s drafted=98 accepted=78 found=True wall=254s
+A+MTP ctx=524288 ncmoe=26 (no-MTP run used 24) vram_free=848MiB gtt_added=0MiB
+  mtp gen prose=46t/s (248/350) code=46t/s (253/345)
+  images=7/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=39
+  depth: prompt=174569 read=606t/s gen=36t/s drafted=43 accepted=32 found=True wall=290s
+A+MTP ctx=786432 ncmoe=36 (no-MTP run used 32) vram_free=1009MiB gtt_added=0MiB
+  mtp gen prose=34t/s (244/355) code=34t/s (237/361)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=37
+  depth: prompt=174570 read=487t/s gen=30t/s drafted=291 accepted=193 found=True wall=375s
+A+MTP ctx=1048576: DOES NOT LOAD up to ncmoe=48 [45749] 0.00.778.303 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+[45749] 0.03.167.727 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 512.00 MiB on device 0: cudaMalloc failed: out of memory
+[45749] 0.03.167.732 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 536870912
+B+MTP ctx=131072 ncmoe=4 (no-MTP run used 2) vram_free=1468MiB gtt_added=0MiB
+  mtp gen prose=85t/s (228/370) code=91t/s (249/349)
+  images=10/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=85894 read=1848t/s gen=76t/s drafted=25 accepted=21 found=True wall=47s
+B+MTP ctx=262144 ncmoe=10 (no-MTP run used 8) vram_free=793MiB gtt_added=0MiB
+  mtp gen prose=76t/s (256/342) code=77t/s (262/337)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=33
+  depth: prompt=174570 read=1056t/s gen=55t/s drafted=78 accepted=61 found=True wall=168s
+B+MTP ctx=524288 ncmoe=26 (no-MTP run used 22) vram_free=1309MiB gtt_added=0MiB
+  mtp gen prose=47t/s (234/364) code=48t/s (249/349)
+  images=12/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=174570 read=795t/s gen=37t/s drafted=69 accepted=49 found=True wall=223s
+B+MTP ctx=786432 ncmoe=40 (no-MTP run used 36) vram_free=739MiB gtt_added=0MiB
+  mtp gen prose=37t/s (248/351) code=40t/s (274/325)
+  images=11/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=39
+  depth: prompt=174570 read=734t/s gen=9t/s drafted=155 accepted=114 found=True wall=267s
+B+MTP ctx=1048576: DOES NOT LOAD up to ncmoe=48 [35307] 0.00.784.601 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[35307] 0.02.894.214 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 512.00 MiB on device 0: cudaMalloc failed: out of memory
+[35307] 0.02.894.219 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 536870912
+DONE mtp
+
+[exited with code 0]

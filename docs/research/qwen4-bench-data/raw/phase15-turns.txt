@@ -1,0 +1,15 @@
+  ctx=393216 turn 1: prompt=127386 reread=127386 reused=0 wall=215s
+  ctx=393216 turn 2: prompt=127463 reread=18 reused=127445 wall=4s
+  ctx=393216 turn 3: prompt=127658 reread=20 reused=127638 wall=9s
+  ctx=393216 turn 4: prompt=133177 reread=5097 reused=128080 wall=8s
+  ctx=393216 turn 5: prompt=133207 reread=19 reused=133188 wall=2s
+   1 [43609] 0.03.359.629 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+  ctx=786432 turn 1: prompt=127386 reread=127386 reused=0 wall=222s
+  ctx=786432 turn 2: prompt=127558 reread=18 reused=127540 wall=5s
+  ctx=786432 turn 3: prompt=127746 reread=20 reused=127726 wall=21s
+  ctx=786432 turn 4: prompt=133643 reread=5098 reused=128545 wall=11s
+  ctx=786432 turn 5: prompt=133684 reread=19 reused=133665 wall=2s
+   1 [42985] 0.03.561.136 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+DONE turns
+
+[exited with code 0]

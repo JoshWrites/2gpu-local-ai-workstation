@@ -1,0 +1,56 @@
+TUNE ub=2048 ctx=393216 cache=9680MiB free7900=1321MiB gtt_added=-2MiB
+  cold gen=59t/s read=1430t/s (18138 tok)
+  warm gen=60t/s read=1446t/s (18138 tok)
+  code gen=60t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174569 read=935t/s gen=47t/s found=True wall=192s
+   --moe-cache-mib 9680 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 2048
+TUNE ub=4096 ctx=393216 cache=7557MiB free7900=1370MiB gtt_added=0MiB
+  cold gen=57t/s read=1711t/s (18138 tok)
+  warm gen=59t/s read=1802t/s (18138 tok)
+  code gen=60t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174569 read=1139t/s gen=44t/s found=True wall=159s
+   --moe-cache-mib 7557 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 4096
+TUNE cpu-share=0.5 ctx=393216 cache=11141MiB free7900=1331MiB gtt_added=0MiB
+  cold gen=55t/s read=1030t/s (18138 tok)
+  warm gen=58t/s read=1039t/s (18138 tok)
+  code gen=57t/s drafted=None accepted=None
+  images=10/12
+  depth: prompt=174570 read=745t/s gen=41t/s found=True wall=237s
+   --moe-cache-mib 11141 --moe-cache-cpu-share 0.50 -lm auto -t 14 -tb 14 -ub 1024
+TUNE threads=12 ctx=393216 cache=11141MiB free7900=1114MiB gtt_added=0MiB
+  cold gen=61t/s read=1023t/s (18138 tok)
+  warm gen=64t/s read=1028t/s (18138 tok)
+  code gen=63t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=744t/s gen=44t/s found=True wall=242s
+   --moe-cache-mib 11141 --moe-cache-cpu-share 0.00 -lm auto -t 12 -tb 12 -ub 1024
+TUNE ub=2048 ctx=786432 cache=2604MiB free7900=110MiB gtt_added=223MiB
+  cold gen=39t/s read=976t/s (18137 tok)
+  warm gen=46t/s read=911t/s (18138 tok)
+  code gen=48t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=735t/s gen=18t/s found=True wall=247s
+   --moe-cache-mib 2604 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 2048
+TUNE ub=4096 ctx=786432: DOES NOT LOAD [58807] 0.00.857.531 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+[58807] 0.04.727.221 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 8160.00 MiB on device 0: cudaMalloc failed: out of memory
+[58807] 0.04.727.225 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 8556380160
+   
+TUNE cpu-share=0.5 ctx=786432 cache=3906MiB free7900=1410MiB gtt_added=0MiB
+  cold gen=42t/s read=687t/s (18138 tok)
+  warm gen=45t/s read=713t/s (18138 tok)
+  code gen=51t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=566t/s gen=37t/s found=True wall=314s
+   --moe-cache-mib 3906 --moe-cache-cpu-share 0.50 -lm auto -t 14 -tb 14 -ub 1024
+TUNE threads=12 ctx=786432 cache=3906MiB free7900=1404MiB gtt_added=0MiB
+  cold gen=49t/s read=705t/s (18138 tok)
+  warm gen=50t/s read=714t/s (18138 tok)
+  code gen=48t/s drafted=None accepted=None
+  images=11/12
+  depth: prompt=174570 read=571t/s gen=35t/s found=True wall=308s
+   --moe-cache-mib 3906 --moe-cache-cpu-share 0.00 -lm auto -t 12 -tb 12 -ub 1024
+DONE tune
+
+[exited with code 0]

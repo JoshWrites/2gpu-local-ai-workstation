@@ -1,0 +1,14 @@
+A ctx=262144 ncmoe=14 kv=GPU vram_free=871MiB gtt_added=0MiB ram_avail=38G
+   
+  plain gen=51t/s read=1299t/s (18137 tok)
+  images=10/12
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+  depth: prompt=174569 read=840t/s gen=40t/s found=True wall=211s ram_avail=31G
+A ctx=524288 ncmoe=20 kv=GPU vram_free=2698MiB gtt_added=3204MiB ram_avail=35G
+   
+  plain gen=43t/s read=222t/s (18138 tok)
+  ERROR HTTPError HTTP Error 500: Internal Server Error
+  mcp_tool: called=3/3 correct=3/3 secondary_gpu_log_lines=35
+
+[killed]
+Terminated

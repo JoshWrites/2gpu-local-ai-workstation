@@ -1,0 +1,20 @@
+IQ4_XS+cache(manual 7000) draft=dflash2 ctx=393216 cache=MiB free7900=1842MiB gtt_added=0MiB
+  cold gen=62t/s read=1432t/s (18136 tok)
+  warm gen=73t/s read=1488t/s (18137 tok)
+  code gen=80t/s drafted=1601 accepted=367
+  images=11/12
+  depth: prompt=174569 read=966t/s gen=39t/s found=True wall=185s
+   [42209] 0.00.462.634 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+Q4_K_M+cache(manual 8000) draft=dflash2 ctx=393216 cache=MiB free7900=2897MiB gtt_added=0MiB
+  cold gen=53t/s read=860t/s (18138 tok)
+  warm gen=54t/s read=872t/s (18137 tok)
+  code gen=67t/s drafted=1659 accepted=359
+  images=11/12
+  depth: prompt=174570 read=651t/s gen=32t/s found=True wall=272s
+   [34729] 0.00.468.723 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
+IQ4_XS+cache draft=mtp2 ub=1024 ctx=786432: DOES NOT LOAD [48687] 0.01.942.448 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+[48687] 0.05.086.087 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 8160.00 MiB on device 0: cudaMalloc failed: out of memory
+[48687] 0.05.086.091 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate ROCm0 buffer of size 8556380160
+DONE retries
+
+[exited with code 0]

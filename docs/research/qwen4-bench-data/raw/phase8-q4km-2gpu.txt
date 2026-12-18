@@ -1,0 +1,51 @@
+Q4KM+cache ctx=262144 cache=13548MiB free7900=986MiB gtt_added=1MiB
+  cold gen=61t/s read=1123t/s (18138 tok)
+  warm gen=65t/s read=1240t/s (18138 tok)
+  code gen=65t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=822t/s gen=47t/s found=True wall=217s
+Q4KM+cache+mtp2 ctx=262144 cache=11827MiB free7900=903MiB gtt_added=6MiB
+  cold gen=81t/s read=994t/s (18138 tok)
+  warm gen=77t/s read=999t/s (18137 tok)
+  code gen=86t/s drafted=531 accepted=333
+  images=10/12
+  depth: prompt=174570 read=690t/s gen=52t/s found=True wall=256s
+Q4KM+cache ctx=524288 cache=8735MiB free7900=1489MiB gtt_added=0MiB
+  cold gen=59t/s read=882t/s (18138 tok)
+  warm gen=60t/s read=887t/s (18138 tok)
+  code gen=59t/s drafted=None accepted=None
+  images=10/12
+  depth: prompt=174570 read=671t/s gen=44t/s found=True wall=266s
+Q4KM+cache+mtp2 ctx=524288 cache=5442MiB free7900=1365MiB gtt_added=0MiB
+  cold gen=64t/s read=716t/s (18138 tok)
+  warm gen=62t/s read=721t/s (18138 tok)
+  code gen=68t/s drafted=508 accepted=344
+  images=11/12
+  depth: prompt=174570 read=553t/s gen=22t/s found=True wall=318s
+A+cache+2gpu(smaller) ctx=524288 cache=9400MiB free7900=919MiB gtt_added=-193MiB
+  cold gen=46t/s read=843t/s (18137 tok)
+  warm gen=48t/s read=907t/s (18138 tok)
+  code gen=48t/s drafted=None accepted=None
+  images=9/12
+  depth: prompt=174570 read=658t/s gen=31t/s found=True wall=268s
+B+cache+2gpu(smaller) ctx=524288 cache=8800MiB free7900=854MiB gtt_added=-4MiB
+  cold gen=41t/s read=1170t/s (18137 tok)
+  warm gen=44t/s read=1339t/s (18138 tok)
+  code gen=48t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174569 read=642t/s gen=38t/s found=True wall=274s
+A+cache ctx=262144 cache=13649MiB free7900=1448MiB gtt_added=0MiB
+  cold gen=48t/s read=1071t/s (18138 tok)
+  warm gen=58t/s read=1161t/s (18138 tok)
+  code gen=63t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=796t/s gen=44t/s found=True wall=221s
+B+cache ctx=262144 cache=12929MiB free7900=1484MiB gtt_added=24MiB
+  cold gen=57t/s read=1602t/s (18138 tok)
+  warm gen=62t/s read=1975t/s (18137 tok)
+  code gen=60t/s drafted=None accepted=None
+  images=12/12
+  depth: prompt=174570 read=1170t/s gen=49t/s found=True wall=151s
+DONE round8
+
+[exited with code 0]

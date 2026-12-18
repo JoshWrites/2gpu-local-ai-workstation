@@ -1,0 +1,362 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llama-primary/qwen4-fast",
+  "update": "disable",
+  "share": "disabled",
+  "providers": {
+    "llama-primary": {
+      "name": "chat",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen4-fast": {
+          "name": "Qwen4 fast 400K",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 393216,
+            "output": 32768
+          }
+        },
+        "qwen4-long": {
+          "name": "Qwen4 long 768K",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 786432,
+            "output": 32768
+          }
+        },
+        "gemma-4-12b": {
+          "name": "Gemma 4 12B 64K",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "glm-4.7-flash": {
+          "name": "GLM-4.7-Flash 64K",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "llama-secondary": {
+      "name": "internal",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11435/v1"
+      },
+      "models": {
+        "qwen3-4b-instruct-2507": {
+          "name": "Qwen3-4B (titles only)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "agents": {
+    "title": {
+      "model": "llama-secondary/qwen3-4b-instruct-2507"
+    }
+  },
+  "mcp": {
+    "servers": {
+      "library": {
+        "type": "local",
+        "command": [
+          "/home/levine/.local/bin/uv",
+          "run",
+          "--project",
+          "/home/levine/Documents/Repos/2gpu-local-ai-workstation/Library",
+          "library"
+        ],
+        "codemode": false,
+        "timeout": {
+          "startup": 180000,
+          "catalog": 180000
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tesseract *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pdftoppm *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat /etc/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat /var/log/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "systemctl status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "systemctl list-units *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct config *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pveversion*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pvesm status*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver cat /etc/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo cat /etc/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver cat /var/log/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo cat /var/log/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver systemctl status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo systemctl status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "rm *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "dd *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "mkfs*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct destroy*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct stop*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver sudo pct rm*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver pct destroy*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver pct stop*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver pct rm*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver rm *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver rm -rf *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver reboot*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ssh USER@homeserver shutdown*",
+      "effect": "deny"
+    }
+  ],
+  "instructions": [
+    "/home/levine/.config/opencode/prompts/shared-environment.md"
+  ],
+  "skills": [
+    "/home/levine/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.2/skills"
+  ]
+}
