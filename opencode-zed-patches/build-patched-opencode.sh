@@ -29,6 +29,7 @@ PATCHES=(
   "our-patch-tools.diff"
   "our-patch-skill-permission.diff"
   "our-patch-router-swap-v3.diff"
+  "our-patch-router-swap-config-option.diff"
 )
 
 hdr() { printf "\n\e[1m== %s ==\e[0m\n" "$*"; }

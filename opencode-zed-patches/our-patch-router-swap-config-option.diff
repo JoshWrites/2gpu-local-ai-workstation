@@ -1,0 +1,202 @@
+diff --git a/packages/opencode/src/acp/agent.ts b/packages/opencode/src/acp/agent.ts
+index b44ed3b..a2a5185 100644
+--- a/packages/opencode/src/acp/agent.ts
++++ b/packages/opencode/src/acp/agent.ts
+@@ -1698,6 +1698,78 @@ export class Agent implements ACPAgent {
+     }
+   }
+ 
++  // Workstation router-mode integration v3: fire a synthetic
++  // "/models <id>" prompt so the slash-command handler runs preflight,
++  // raises the swap card, and only commits the model after a
++  // successful load. Shared by both picker entry points:
++  //   - session/set_model           (unstable_setSessionModel)
++  //   - session/set_config_option   (setSessionConfigOption, configId=model)
++  // Zed >= ~1.2x uses set_config_option whenever the agent advertises
++  // configOptions, so hooking only set_model let picker changes commit
++  // silently to an unloaded router model ("model is not loaded").
++  //
++  // Fire-and-forget: awaiting would block the picker response for the
++  // entire load (minutes) and Zed would hang. annotations.audience:
++  // ["assistant"] maps to part.synthetic = true at the prompt boundary.
++  private dispatchSyntheticSwap(sessionId: string, modelID: string) {
++    void this.prompt({
++      sessionId,
++      prompt: [
++        {
++          type: "text",
++          text: `/models ${modelID}`,
++          annotations: { audience: ["assistant"] },
++        },
++      ],
++    }).catch(async (error) => {
++      log.error("synthetic /models dispatch failed", { error, target: modelID })
++      await (this.connection as any)
++        .sessionUpdate({
++          sessionId,
++          update: {
++            sessionUpdate: "agent_message_chunk",
++            content: {
++              type: "text",
++              text: `Could not dispatch /models for ${modelID}. Type \`/models ${modelID}\` to retry.`,
++            },
++          },
++        })
++        .catch(() => {})
++    })
++  }
++
++  private async buildSessionConfigOptions(sessionId: string): Promise<SessionConfigOption[]> {
++    const session = this.sessionManager.get(sessionId)
++    const providers = await this.sdk.config
++      .providers({ directory: session.cwd }, { throwOnError: true })
++      .then((x) => x.data!.providers)
++    const entries = sortProvidersByName(providers)
++    const model = session.model ?? (await defaultModel(this.config, session.cwd))
++    const availableVariants = modelVariantsFromProviders(entries, model)
++    const currentModelId = formatModelIdWithVariant(model, session.variant, availableVariants, true)
++    const availableModels = buildAvailableModels(entries, { includeVariants: true })
++    const modeState = await this.resolveModeState(session.cwd, session.id)
++    const modes = modeState.currentModeId
++      ? { availableModes: modeState.availableModes, currentModeId: modeState.currentModeId }
++      : undefined
++    return buildConfigOptions({ currentModelId, availableModels, modes })
++  }
++
++  // Push the session's real model back to Zed's picker. Called after
++  // the /models handler commits or reverts, since sessionManager
++  // .setModel alone is server-side state the client never sees.
++  private async pushConfigOptions(sessionId: string) {
++    try {
++      const configOptions = await this.buildSessionConfigOptions(sessionId)
++      await this.connection.sessionUpdate({
++        sessionId,
++        update: { sessionUpdate: "config_option_update", configOptions } as any,
++      })
++    } catch (error) {
++      log.error("config_option_update push failed", { error })
++    }
++  }
++
+   async unstable_setSessionModel(params: SetSessionModelRequest) {
+     const session = this.sessionManager.get(params.sessionId)
+     const providers = await this.sdk.config
+@@ -1724,41 +1796,8 @@ export class Agent implements ACPAgent {
+     //
+     // Gated on OPENCODE_MODEL_SWAP_SCRIPT. Without it we behave like
+     // upstream and commit the model change directly.
+-    const swapScript = process.env["OPENCODE_MODEL_SWAP_SCRIPT"]
+-    if (swapScript) {
+-      // Fire-and-forget: don't await. Awaiting would block the picker
+-      // response for the entire load (potentially minutes) and Zed
+-      // would hang. The synthetic prompt re-enters this agent through
+-      // agent.prompt() and runs the swap on its own clock.
+-      // annotations.audience: ["assistant"] is the ACP-side hint that
+-      // gets translated to part.synthetic = true at the prompt-loop
+-      // boundary (see line ~1707 of this file), matching how
+-      // compaction summaries and system reminders are flagged.
+-      void this.prompt({
+-        sessionId: params.sessionId,
+-        prompt: [
+-          {
+-            type: "text",
+-            text: `/models ${selection.model.modelID}`,
+-            annotations: { audience: ["assistant"] },
+-          },
+-        ],
+-      }).catch(async (error) => {
+-        log.error("synthetic /models dispatch failed", { error, target: selection.model.modelID })
+-        // Surface a chat-visible error so the user has an actionable signal.
+-        // Otherwise a failed dispatch looks like "I picked a model and nothing
+-        // happened" with only the log capturing why.
+-        await (this.connection as any).sessionUpdate({
+-          sessionId: params.sessionId,
+-          update: {
+-            sessionUpdate: "agent_message_chunk",
+-            content: {
+-              type: "text",
+-              text: `Could not dispatch /models for ${selection.model.modelID}. Type \`/models ${selection.model.modelID}\` to retry.`,
+-            },
+-          },
+-        }).catch(() => {})
+-      })
++    if (process.env["OPENCODE_MODEL_SWAP_SCRIPT"]) {
++      this.dispatchSyntheticSwap(params.sessionId, selection.model.modelID)
+     } else {
+       this.sessionManager.setModel(session.id, selection.model)
+       this.sessionManager.setVariant(session.id, selection.variant)
+@@ -1790,13 +1829,19 @@ export class Agent implements ACPAgent {
+     const providers = await this.sdk.config
+       .providers({ directory: session.cwd }, { throwOnError: true })
+       .then((x) => x.data!.providers)
+-    const entries = sortProvidersByName(providers)
+ 
+     if (params.configId === "model") {
+       if (typeof params.value !== "string") throw RequestError.invalidParams("model value must be a string")
+       const selection = parseModelSelection(params.value, providers)
+-      this.sessionManager.setModel(session.id, selection.model)
+-      this.sessionManager.setVariant(session.id, selection.variant)
++      if (process.env["OPENCODE_MODEL_SWAP_SCRIPT"]) {
++        // Don't commit yet: the /models handler commits after load and
++        // pushes config_option_update. The response below reports the
++        // still-current model, which is the truth until then.
++        this.dispatchSyntheticSwap(params.sessionId, selection.model.modelID)
++      } else {
++        this.sessionManager.setModel(session.id, selection.model)
++        this.sessionManager.setVariant(session.id, selection.variant)
++      }
+     } else if (params.configId === "mode") {
+       if (typeof params.value !== "string") throw RequestError.invalidParams("mode value must be a string")
+       const availableModes = await this.loadAvailableModes(session.cwd)
+@@ -1808,18 +1853,8 @@ export class Agent implements ACPAgent {
+       throw RequestError.invalidParams(JSON.stringify({ error: `Unknown config option: ${params.configId}` }))
+     }
+ 
+-    const updatedSession = this.sessionManager.get(session.id)
+-    const model = updatedSession.model ?? (await defaultModel(this.config, session.cwd))
+-    const availableVariants = modelVariantsFromProviders(entries, model)
+-    const currentModelId = formatModelIdWithVariant(model, updatedSession.variant, availableVariants, true)
+-    const availableModels = buildAvailableModels(entries, { includeVariants: true })
+-    const modeState = await this.resolveModeState(session.cwd, session.id)
+-    const modes = modeState.currentModeId
+-      ? { availableModes: modeState.availableModes, currentModeId: modeState.currentModeId }
+-      : undefined
+-
+     return {
+-      configOptions: buildConfigOptions({ currentModelId, availableModels, modes }),
++      configOptions: await this.buildSessionConfigOptions(session.id),
+     }
+   }
+ 
+@@ -2109,6 +2144,7 @@ export class Agent implements ACPAgent {
+             providerID: ProviderID.make(model.providerID),
+             modelID: ModelID.make(target),
+           })
++          await this.pushConfigOptions(sessionID)
+           await this.connection.sessionUpdate({
+             sessionId: sessionID,
+             update: {
+@@ -2175,6 +2211,7 @@ export class Agent implements ACPAgent {
+               modelID: ModelID.make(previousModelId),
+             })
+           }
++          await this.pushConfigOptions(sessionID)
+           await this.connection.sessionUpdate({
+             sessionId: sessionID,
+             update: {
+@@ -2298,6 +2335,7 @@ export class Agent implements ACPAgent {
+             providerID: ProviderID.make(model.providerID),
+             modelID: ModelID.make(target),
+           })
++          await this.pushConfigOptions(sessionID)
+         } else {
+           // Failure: revert to previous to keep Zed's picker accurate.
+           if (previousModelId && previousProviderID) {
+@@ -2306,6 +2344,7 @@ export class Agent implements ACPAgent {
+               modelID: ModelID.make(previousModelId),
+             })
+           }
++          await this.pushConfigOptions(sessionID)
+           await this.connection.sessionUpdate({
+             sessionId: sessionID,
+             update: {
