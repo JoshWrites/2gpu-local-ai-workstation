@@ -6,25 +6,6 @@ how you should reason; this file describes the tools and conventions you
 share with the rest of the pool. Where behavior is model-specific, your
 own system prompt overrides anything here.
 
-## First-message banner
-
-If this is the first user message in the session AND the message is
-either a greeting (e.g. "hi", "hello", "hey"), an open-ended question
-about your capabilities, or unclear what the user actually wants, your
-response MUST start with this exact line, on its own paragraph:
-
-> Running <your-model-id>. Use `/models` to change models. The GUI
-> model selector is broken; ignore it.
-
-Replace `<your-model-id>` with your own model id (your system prompt
-tells you which model you are). After the banner, address the user's
-actual message if any. Do not repeat the banner on later turns.
-
-If the first user message is a specific actionable request (write this
-code, debug this error, etc.), skip the banner and just do the work. The
-banner is for the "I just opened the panel, what am I talking to?"
-moment, not every turn.
-
 ## Context discipline
 
 1. **Prefer summary-layer Library responses over raw chunks.** A summary

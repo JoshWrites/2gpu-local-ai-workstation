@@ -1,0 +1,150 @@
+{"tag": "strata-400k-default", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.41, "write_tps": 81.0, "wall": 10.3}
+{"tag": "strata-400k-default", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.06, "write_tps": 84.2, "wall": 9.5}
+{"tag": "strata-400k-default", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.35, "write_tps": 80.8, "wall": 10.2}
+{"tag": "strata-400k-default", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.06, "write_tps": 83.8, "wall": 9.6}
+{"tag": "strata-400k-default", "test": "read", "run": 1, "read_tps": 1855, "prompt": 18151, "out": 100, "ttft": 9.78, "write_tps": 85.1, "wall": 10.9}
+{"tag": "strata-400k-default", "test": "read", "run": 2, "read_tps": 4035, "prompt": 18217, "out": 100, "ttft": 4.51, "write_tps": 92.9, "wall": 5.6}
+{"tag": "strata-400k-default", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "strata-400k-default", "test": "images_text", "ok": 12, "of": 12, "prompt": 308, "sample": "ERR_7Q4K-2291\ntimeout=4500ms\n/var/lib/quux/shard-07.db\nretry 3 of 8 failed"}
+{"tag": "strata-400k-default", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-400k-default", "test": "follow", "turn": 1, "cached": 0, "prompt": 104713, "out": 256, "ttft": 26.91, "write_tps": 83.4, "wall": 30.0}
+{"tag": "strata-400k-default", "test": "follow", "turn": 2, "cached": 104968, "prompt": 104987, "out": 224, "ttft": 0.2, "write_tps": 88.5, "wall": 2.7}
+{"tag": "strata-400k-default", "test": "follow", "turn": 3, "cached": 105210, "prompt": 105229, "out": 204, "ttft": 0.16, "write_tps": 89.5, "wall": 2.4}
+{"tag": "strata-400k-default", "test": "follow", "turn": 4, "cached": 105432, "prompt": 109717, "out": 307, "ttft": 1.79, "write_tps": 88.5, "wall": 5.3}
+{"tag": "strata-400k-default", "test": "follow", "turn": 5, "cached": 110023, "prompt": 110042, "out": 233, "ttft": 0.2, "write_tps": 93.3, "wall": 2.7}
+{"tag": "strata-400k-default", "test": "long", "read_tps": 3700, "found": true, "prompt": 143348, "out": 145, "ttft": 38.75, "write_tps": 98.1, "wall": 40.2}
+{"tag": "llama-400k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.53, "write_tps": 58.1, "wall": 14.3}
+{"tag": "llama-400k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.12, "write_tps": 59.5, "wall": 13.5}
+{"tag": "llama-400k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.33, "write_tps": 61.5, "wall": 13.3}
+{"tag": "llama-400k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.12, "write_tps": 62.2, "wall": 13.0}
+{"tag": "llama-400k", "test": "read", "run": 1, "read_tps": 1844, "prompt": 18151, "out": 100, "ttft": 9.85, "write_tps": 51.1, "wall": 11.8}
+{"tag": "llama-400k", "test": "read", "run": 2, "read_tps": 1847, "prompt": 18212, "out": 100, "ttft": 9.86, "write_tps": 50.9, "wall": 11.8}
+{"tag": "llama-400k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "llama-400k", "test": "images_text", "ok": 12, "of": 12, "prompt": 1585, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "llama-400k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-400k", "test": "follow", "turn": 1, "cached": 13, "prompt": 104693, "out": 140, "ttft": 70.47, "write_tps": 45.7, "wall": 73.5}
+{"tag": "llama-400k", "test": "follow", "turn": 2, "cached": 104832, "prompt": 104851, "out": 64, "ttft": 0.31, "write_tps": 50.1, "wall": 1.6}
+{"tag": "llama-400k", "test": "follow", "turn": 3, "cached": 104914, "prompt": 104933, "out": 160, "ttft": 0.31, "write_tps": 50.6, "wall": 3.5}
+{"tag": "llama-400k", "test": "follow", "turn": 4, "cached": 105092, "prompt": 109377, "out": 364, "ttft": 4.75, "write_tps": 48.2, "wall": 12.3}
+{"tag": "llama-400k", "test": "follow", "turn": 5, "cached": 109740, "prompt": 109759, "out": 153, "ttft": 0.31, "write_tps": 49.5, "wall": 3.4}
+{"tag": "llama-400k", "test": "long", "read_tps": 1341, "found": true, "prompt": 143314, "out": 122, "ttft": 106.84, "write_tps": 43.0, "wall": 109.7}
+{"tag": "strata-768k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.21, "write_tps": 85.7, "wall": 9.5}
+{"tag": "strata-768k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.06, "write_tps": 87.5, "wall": 9.2}
+{"tag": "strata-768k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.21, "write_tps": 85.9, "wall": 9.5}
+{"tag": "strata-768k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.04, "write_tps": 88.0, "wall": 9.1}
+{"tag": "strata-768k", "test": "read", "run": 1, "read_tps": 3841, "prompt": 18151, "out": 100, "ttft": 4.73, "write_tps": 101.2, "wall": 5.7}
+{"tag": "strata-768k", "test": "read", "run": 2, "read_tps": 3933, "prompt": 18217, "out": 100, "ttft": 4.63, "write_tps": 79.5, "wall": 5.9}
+{"tag": "strata-768k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "strata-768k", "test": "images_text", "ok": 12, "of": 12, "prompt": 308, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "strata-768k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-768k", "test": "long", "read_tps": 3778, "found": true, "prompt": 143349, "out": 109, "ttft": 37.94, "write_tps": 91.6, "wall": 39.1}
+{"tag": "strata-768k", "test": "huge", "read_tps": 2933, "found": true, "prompt": 487683, "out": 165, "ttft": 166.28, "write_tps": 80.4, "wall": 168.3}
+{"tag": "llama-768k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.61, "write_tps": 46.1, "wall": 18.0}
+{"tag": "llama-768k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.17, "write_tps": 47.7, "wall": 16.9}
+{"tag": "llama-768k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.53, "write_tps": 48.9, "wall": 16.9}
+{"tag": "llama-768k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.16, "write_tps": 48.8, "wall": 16.5}
+{"tag": "llama-768k", "test": "read", "run": 1, "read_tps": 722, "prompt": 18151, "out": 100, "ttft": 25.15, "write_tps": 43.2, "wall": 27.4}
+{"tag": "llama-768k", "test": "read", "run": 2, "read_tps": 725, "prompt": 18212, "out": 100, "ttft": 25.13, "write_tps": 42.4, "wall": 27.5}
+{"tag": "llama-768k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "llama-768k", "test": "images_text", "ok": 12, "of": 12, "prompt": 1585, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "llama-768k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-768k", "test": "long", "read_tps": 617, "found": true, "prompt": 143314, "out": 93, "ttft": 232.28, "write_tps": 35.0, "wall": 234.9}
+{"tag": "llama-768k", "test": "huge", "read_tps": 423, "found": true, "prompt": 487460, "out": 71, "ttft": 1151.98, "write_tps": 27.7, "wall": 1154.5}
+{"tag": "llama-xs-400k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.49, "write_tps": 64.0, "wall": 13.0}
+{"tag": "llama-xs-400k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.09, "write_tps": 68.1, "wall": 11.8}
+{"tag": "llama-xs-400k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.21, "write_tps": 68.5, "wall": 11.9}
+{"tag": "llama-xs-400k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.1, "write_tps": 69.0, "wall": 11.7}
+{"tag": "llama-xs-400k", "test": "read", "run": 1, "read_tps": 1968, "prompt": 18151, "out": 100, "ttft": 9.22, "write_tps": 56.9, "wall": 11.0}
+{"tag": "llama-xs-400k", "test": "read", "run": 2, "read_tps": 2048, "prompt": 18212, "out": 100, "ttft": 8.89, "write_tps": 58.1, "wall": 10.6}
+{"tag": "llama-xs-400k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "llama-xs-400k", "test": "images_text", "ok": 12, "of": 12, "prompt": 1585, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "llama-xs-400k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-xs-400k", "test": "follow", "turn": 1, "cached": 13, "prompt": 104693, "out": 283, "ttft": 67.16, "write_tps": 53.2, "wall": 72.5}
+{"tag": "llama-xs-400k", "test": "follow", "turn": 2, "cached": 104975, "prompt": 104994, "out": 286, "ttft": 0.25, "write_tps": 56.7, "wall": 5.3}
+{"tag": "llama-xs-400k", "test": "follow", "turn": 3, "cached": 105279, "prompt": 105298, "out": 295, "ttft": 0.23, "write_tps": 57.4, "wall": 5.4}
+{"tag": "llama-xs-400k", "test": "follow", "turn": 4, "cached": 105592, "prompt": 109877, "out": 400, "ttft": 4.4, "write_tps": 53.5, "wall": 11.9}
+{"tag": "llama-xs-400k", "test": "follow", "turn": 5, "cached": 110276, "prompt": 110296, "out": 400, "ttft": 0.25, "write_tps": 56.3, "wall": 7.3}
+{"tag": "llama-xs-400k", "test": "long", "read_tps": 1440, "found": true, "prompt": 143313, "out": 66, "ttft": 99.49, "write_tps": 46.0, "wall": 100.9}
+{"tag": "llama-xs-768k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.47, "write_tps": 58.2, "wall": 14.2}
+{"tag": "llama-xs-768k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.13, "write_tps": 59.8, "wall": 13.5}
+{"tag": "llama-xs-768k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.42, "write_tps": 61.4, "wall": 13.4}
+{"tag": "llama-xs-768k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.14, "write_tps": 61.3, "wall": 13.2}
+{"tag": "llama-xs-768k", "test": "read", "run": 1, "read_tps": 826, "prompt": 18150, "out": 100, "ttft": 21.96, "write_tps": 50.5, "wall": 23.9}
+{"tag": "llama-xs-768k", "test": "read", "run": 2, "read_tps": 832, "prompt": 18212, "out": 100, "ttft": 21.89, "write_tps": 53.3, "wall": 23.7}
+{"tag": "llama-xs-768k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "llama-xs-768k", "test": "images_text", "ok": 12, "of": 12, "prompt": 1585, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "llama-xs-768k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-xs-768k", "test": "follow", "turn": 1, "cached": 13, "prompt": 104692, "out": 132, "ttft": 144.41, "write_tps": 45.5, "wall": 147.3}
+{"tag": "llama-xs-768k", "test": "follow", "turn": 2, "cached": 104823, "prompt": 104842, "out": 125, "ttft": 0.32, "write_tps": 50.2, "wall": 2.8}
+{"tag": "llama-xs-768k", "test": "follow", "turn": 3, "cached": 104966, "prompt": 104985, "out": 142, "ttft": 0.33, "write_tps": 50.0, "wall": 3.2}
+{"tag": "llama-xs-768k", "test": "follow", "turn": 4, "cached": 105126, "prompt": 109411, "out": 233, "ttft": 7.74, "write_tps": 47.6, "wall": 12.6}
+{"tag": "llama-xs-768k", "test": "follow", "turn": 5, "cached": 109643, "prompt": 109662, "out": 139, "ttft": 0.35, "write_tps": 48.0, "wall": 3.2}
+{"tag": "llama-xs-768k", "test": "long", "read_tps": 685, "found": true, "prompt": 143313, "out": 124, "ttft": 209.21, "write_tps": 43.4, "wall": 212.1}
+{"tag": "llama-xs-768k", "test": "huge", "read_tps": 432, "found": true, "prompt": 487460, "out": 712, "ttft": 1129.21, "write_tps": 2.1, "wall": 1464.3}
+{"tag": "strata-xs-400k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.18, "write_tps": 103.2, "wall": 7.9}
+{"tag": "strata-xs-400k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.03, "write_tps": 107.3, "wall": 7.5}
+{"tag": "strata-xs-400k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.19, "write_tps": 105.9, "wall": 7.7}
+{"tag": "strata-xs-400k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.03, "write_tps": 107.5, "wall": 7.5}
+{"tag": "strata-xs-400k", "test": "read", "run": 1, "read_tps": 1785, "prompt": 18151, "out": 100, "ttft": 10.17, "write_tps": 101.5, "wall": 11.1}
+{"tag": "strata-xs-400k", "test": "read", "run": 2, "read_tps": 1981, "prompt": 18217, "out": 100, "ttft": 9.19, "write_tps": 103.3, "wall": 10.2}
+{"tag": "strata-xs-400k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "strata-xs-400k", "test": "images_text", "ok": 12, "of": 12, "prompt": 308, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "strata-xs-400k", "test": "tools", "called": 5, "answered": 5, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-400k", "test": "follow", "turn": 1, "cached": 0, "prompt": 104714, "out": 273, "ttft": 49.21, "write_tps": 105.3, "wall": 51.8}
+{"tag": "strata-xs-400k", "test": "follow", "turn": 2, "cached": 104986, "prompt": 105005, "out": 325, "ttft": 0.6, "write_tps": 111.0, "wall": 3.5}
+{"tag": "strata-xs-400k", "test": "follow", "turn": 3, "cached": 105329, "prompt": 105348, "out": 400, "ttft": 0.25, "write_tps": 111.1, "wall": 3.8}
+{"tag": "strata-xs-400k", "test": "follow", "turn": 4, "cached": 105747, "prompt": 110033, "out": 343, "ttft": 3.4, "write_tps": 117.6, "wall": 6.3}
+{"tag": "strata-xs-400k", "test": "follow", "turn": 5, "cached": 110375, "prompt": 110394, "out": 340, "ttft": 0.16, "write_tps": 113.4, "wall": 3.2}
+{"tag": "strata-xs-400k", "test": "long", "read_tps": 2093, "found": true, "prompt": 143349, "out": 63, "ttft": 68.49, "write_tps": 126.3, "wall": 69.0}
+{"tag": "strata-xs-768k", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.16, "write_tps": 109.1, "wall": 7.5}
+{"tag": "strata-xs-768k", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.04, "write_tps": 112.6, "wall": 7.1}
+{"tag": "strata-xs-768k", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.18, "write_tps": 114.8, "wall": 7.1}
+{"tag": "strata-xs-768k", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.04, "write_tps": 112.7, "wall": 7.1}
+{"tag": "strata-xs-768k", "test": "read", "run": 1, "read_tps": 2074, "prompt": 18151, "out": 100, "ttft": 8.75, "write_tps": 103.4, "wall": 9.7}
+{"tag": "strata-xs-768k", "test": "read", "run": 2, "read_tps": 2077, "prompt": 18217, "out": 100, "ttft": 8.77, "write_tps": 116.9, "wall": 9.6}
+{"tag": "strata-xs-768k", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "strata-xs-768k", "test": "images_text", "ok": 12, "of": 12, "prompt": 308, "sample": "ERR_7Q4K-2291\ntimeout=4500ms\n/var/lib/quux/shard-07.db\nretry 3 of 8 failed"}
+{"tag": "strata-xs-768k", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-768k", "test": "follow", "turn": 1, "cached": 0, "prompt": 104714, "out": 231, "ttft": 49.16, "write_tps": 112.8, "wall": 51.2}
+{"tag": "strata-xs-768k", "test": "follow", "turn": 2, "cached": 104944, "prompt": 104963, "out": 227, "ttft": 0.15, "write_tps": 104.3, "wall": 2.3}
+{"tag": "strata-xs-768k", "test": "follow", "turn": 3, "cached": 105189, "prompt": 105208, "out": 233, "ttft": 0.15, "write_tps": 107.9, "wall": 2.3}
+{"tag": "strata-xs-768k", "test": "follow", "turn": 4, "cached": 105440, "prompt": 109725, "out": 275, "ttft": 3.25, "write_tps": 108.2, "wall": 5.8}
+{"tag": "strata-xs-768k", "test": "follow", "turn": 5, "cached": 109999, "prompt": 110018, "out": 266, "ttft": 0.15, "write_tps": 107.3, "wall": 2.6}
+{"tag": "strata-xs-768k", "test": "long", "read_tps": 2113, "found": true, "prompt": 143348, "out": 156, "ttft": 67.83, "write_tps": 111.1, "wall": 69.2}
+{"tag": "strata-xs-768k", "test": "huge", "read_tps": 1813, "found": true, "prompt": 487684, "out": 58, "ttft": 269.06, "write_tps": 99.6, "wall": 269.6}
+{"tag": "strata-xs-1m", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.17, "write_tps": 115.1, "wall": 7.1}
+{"tag": "strata-xs-1m", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.04, "write_tps": 111.4, "wall": 7.2}
+{"tag": "strata-xs-1m", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.18, "write_tps": 112.0, "wall": 7.3}
+{"tag": "strata-xs-1m", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.04, "write_tps": 111.5, "wall": 7.2}
+{"tag": "strata-xs-1m", "test": "read", "run": 1, "read_tps": 2062, "prompt": 18151, "out": 100, "ttft": 8.8, "write_tps": 116.6, "wall": 9.7}
+{"tag": "strata-xs-1m", "test": "read", "run": 2, "read_tps": 2068, "prompt": 18217, "out": 100, "ttft": 8.81, "write_tps": 118.9, "wall": 9.6}
+{"tag": "strata-xs-1m", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "strata-xs-1m", "test": "images_text", "ok": 12, "of": 12, "prompt": 308, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "strata-xs-1m", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 3, "edits_of": 4}
+{"tag": "strata-xs-1m", "test": "follow", "turn": 1, "cached": 0, "prompt": 104714, "out": 318, "ttft": 49.04, "write_tps": 128.1, "wall": 51.5}
+{"tag": "strata-xs-1m", "test": "follow", "turn": 2, "cached": 105031, "prompt": 105050, "out": 203, "ttft": 0.16, "write_tps": 149.3, "wall": 1.5}
+{"tag": "strata-xs-1m", "test": "follow", "turn": 3, "cached": 105252, "prompt": 105271, "out": 214, "ttft": 0.15, "write_tps": 132.6, "wall": 1.8}
+{"tag": "strata-xs-1m", "test": "follow", "turn": 4, "cached": 105484, "prompt": 109769, "out": 348, "ttft": 3.31, "write_tps": 159.4, "wall": 5.5}
+{"tag": "strata-xs-1m", "test": "follow", "turn": 5, "cached": 110116, "prompt": 110135, "out": 268, "ttft": 0.16, "write_tps": 116.6, "wall": 2.5}
+{"tag": "strata-xs-1m", "test": "long", "read_tps": 2113, "found": true, "prompt": 143349, "out": 68, "ttft": 67.84, "write_tps": 121.2, "wall": 68.4}
+{"tag": "strata-xs-1m", "test": "max", "read_tps": 1519, "found": true, "prompt": 966314, "out": 197, "ttft": 636.28, "write_tps": 83.2, "wall": 638.7}
+{"tag": "strata-xs-toolrepeat", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-toolrepeat", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-toolrepeat", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-toolrepeat", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "strata-xs-toolrepeat", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-xs-1m", "test": "write", "kind": "prose", "run": 1, "prompt": 35, "out": 800, "ttft": 0.45, "write_tps": 31.5, "wall": 25.8}
+{"tag": "llama-xs-1m", "test": "write", "kind": "prose", "run": 2, "prompt": 35, "out": 800, "ttft": 0.14, "write_tps": 31.7, "wall": 25.3}
+{"tag": "llama-xs-1m", "test": "write", "kind": "code", "run": 1, "prompt": 41, "out": 800, "ttft": 0.35, "write_tps": 31.6, "wall": 25.7}
+{"tag": "llama-xs-1m", "test": "write", "kind": "code", "run": 2, "prompt": 41, "out": 800, "ttft": 0.14, "write_tps": 31.7, "wall": 25.4}
+{"tag": "llama-xs-1m", "test": "read", "run": 1, "read_tps": 691, "prompt": 18151, "out": 100, "ttft": 26.26, "write_tps": 30.8, "wall": 29.5}
+{"tag": "llama-xs-1m", "test": "read", "run": 2, "read_tps": 723, "prompt": 18212, "out": 100, "ttft": 25.19, "write_tps": 31.0, "wall": 28.4}
+{"tag": "llama-xs-1m", "test": "images_shapes", "ok": 12, "of": 12, "bad_sample": ""}
+{"tag": "llama-xs-1m", "test": "images_text", "ok": 12, "of": 12, "prompt": 1585, "sample": "ERR_7Q4K-2291\n\ntimeout=4500ms\n\n/var/lib/quux/shard-07.db\n\nretry 3 of 8 failed"}
+{"tag": "llama-xs-1m", "test": "tools", "called": 6, "answered": 6, "of": 6, "edits": 4, "edits_of": 4}
+{"tag": "llama-xs-1m", "test": "follow", "turn": 1, "cached": 13, "prompt": 104693, "out": 180, "ttft": 162.15, "write_tps": 31.2, "wall": 167.9}
+{"tag": "llama-xs-1m", "test": "follow", "turn": 2, "cached": 104872, "prompt": 104891, "out": 217, "ttft": 0.41, "write_tps": 30.7, "wall": 7.5}
+{"tag": "llama-xs-1m", "test": "follow", "turn": 3, "cached": 105107, "prompt": 105126, "out": 190, "ttft": 0.41, "write_tps": 30.5, "wall": 6.6}
+{"tag": "llama-xs-1m", "test": "follow", "turn": 4, "cached": 105315, "prompt": 109600, "out": 216, "ttft": 8.64, "write_tps": 30.8, "wall": 15.7}
+{"tag": "llama-xs-1m", "test": "follow", "turn": 5, "cached": 109815, "prompt": 109834, "out": 189, "ttft": 0.41, "write_tps": 31.2, "wall": 6.5}
+{"tag": "llama-xs-1m", "test": "long", "read_tps": 611, "found": true, "prompt": 143314, "out": 133, "ttft": 234.69, "write_tps": 30.8, "wall": 239.0}

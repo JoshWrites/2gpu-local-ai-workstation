@@ -1,18 +1,43 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-primary/qwen4-fast",
+  "model": "strata/strata-1m",
   "update": "disable",
   "share": "disabled",
   "providers": {
-    "llama-primary": {
-      "name": "chat",
+    "strata": {
+      "name": "strata",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:11434/v1"
+        "baseURL": "http://127.0.0.1:8089/v1"
       },
       "models": {
-        "qwen4-fast": {
-          "name": "Qwen4 fast 400K",
+        "strata-1m": {
+          "name": "Qwen4 1M (Strata)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "strata-400k": {
+          "name": "Qwen4 400K, saves RAM (Strata)",
           "capabilities": {
             "tools": true,
             "input": [
@@ -35,32 +60,16 @@
             "context": 393216,
             "output": 32768
           }
-        },
-        "qwen4-long": {
-          "name": "Qwen4 long 768K",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "effort": [
-                "low",
-                "high",
-                "xhigh"
-              ]
-            }
-          },
-          "limit": {
-            "context": 786432,
-            "output": 32768
-          }
-        },
+        }
+      }
+    },
+    "llama-primary": {
+      "name": "chat",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
         "gemma-4-12b": {
           "name": "Gemma 4 12B 64K",
           "capabilities": {

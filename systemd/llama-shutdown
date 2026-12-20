@@ -212,6 +212,11 @@ for unit in "${UNITS[@]}"; do
   fi
 done
 
+# Strata is a user unit (opencode2's strata models); it holds the GPU and RAM too.
+strata_active() { [[ -n "$(systemctl --user list-units --state=active,activating --no-legend 'strata@*' 2>/dev/null)" ]]; }
+stop_strata() { systemctl --user stop 'strata@*' 2>/dev/null || true; }
+if strata_active; then any_active=1; fi
+
 if (( ! any_active )); then
   log "all llama-* services are already inactive — nothing to do"
   exit 0
@@ -224,6 +229,7 @@ if (( FORCE )); then
   for unit in "${UNITS[@]}"; do
     systemctl stop "$unit" 2>/dev/null || true
   done
+  stop_strata
   log "done"
   exit 0
 fi
@@ -291,6 +297,7 @@ echo ""
 # ── Stop ────────────────────────────────────────────────────────────────
 
 log "idle for ${GRACE_SEC}s — stopping llama-* services"
+stop_strata
 for unit in "${UNITS[@]}"; do
   state=$(systemctl is-active "$unit" 2>/dev/null || true)
   if [[ "$state" == "active" ]]; then

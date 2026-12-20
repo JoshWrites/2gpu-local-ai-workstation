@@ -1,0 +1,11 @@
+# Strata serving Qwen4-35B-A3B UD-IQ4_XS on the 7900 XTX. Instances: 1m, 400k.
+# User unit; only one instance can run (same port, same card). The opencode2
+# 2gpu-router plugin starts and stops it. See docs/research/strata-vs-llamacpp-2026-12.md.
+[Unit]
+Description=Strata Qwen4 %i (port 8089)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/strata/terminal/0.1.85
+ExecStart=/var/lib/ai-models/strata/venv/bin/python serve/server.py --engine strata --config /var/lib/ai-models/strata/strata-%i.json --host 127.0.0.1 --port 8089
+TimeoutStopSec=30
