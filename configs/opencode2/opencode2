@@ -1,5 +1,6 @@
 #!/bin/sh
-# opencode 2.x against the 2-GPU llama stack, with its own config and database.
+# opencode 2.x against the 2-GPU stack (llama.cpp router; the plugin starts Strata
+# on demand), with its own config and database.
 set -eu
 systemctl start llama-primary-router.service llama-secondary.service llama-embed.service
 export OPENCODE_CONFIG_DIR="$HOME/.config/opencode2"

@@ -289,7 +289,9 @@ Nothing found tests any of these at 400K to 1M, or IQ4_XS vision.
 ## 12. Not tested
 
 - IQ4_XS with MTP n-max 2.
-- JetBrains' Strata engine (KV streaming, embedding table from SSD). NVIDIA-only additions.
+- Strata engine (KV streaming, embedding table from SSD). Correction 2026-12-20: this line
+  called it JetBrains' and NVIDIA-only; it runs on AMD and was tested, see
+  `strata-vs-llamacpp-2026-12.md`.
 - UD-Q3_K_XL.
 - `scripts/moe-cache-tune.py` (measures whether a CPU share for cache misses helps).
 - Real opencode agent sessions on any setup.

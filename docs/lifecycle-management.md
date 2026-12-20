@@ -274,6 +274,13 @@ does not stop them on exit. Stopping is always the launcher's
 responsibility (path-argument path) or the user's responsibility
 (everything else).
 
+## Strata (opencode2 models)
+
+The `strata@1m` / `strata@400k` user units hold the big card and tens of GB of RAM. The
+`2gpu-router` opencode2 plugin starts them on the first request and stops them when a llama.cpp
+model is picked. Closing opencode leaves them loaded, as with the router. `llama-shutdown`
+and the "Free AI Hardware" launcher stop them. The units are not enabled at boot.
+
 ## Multi-user note
 
 The polite-shutdown coordinator is the load-bearing piece of

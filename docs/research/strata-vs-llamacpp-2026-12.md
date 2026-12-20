@@ -1,5 +1,9 @@
 # Strata vs llama.cpp for Qwen4-35B-A3B (2026-12-20)
 
+**Outcome:** Strata with UD-IQ4_XS was adopted the same day (1M default, 400K to save RAM).
+The first part below records the earlier Q4_K_M comparison; the XS results follow it.
+See "Current setup" in the README.
+
 Strata 0.2.35 (engine 0.1.85, HIP rx7900) against the live `qwen4-fast` / `qwen4-long` presets
 (llama.cpp b13441, HIP). Same Unsloth UD-Q4_K_M files, same client-side timing
 (`qwen4-bench-data/strata/bench.py`). RX 7900 XTX only, no MTP, Strata at default settings.
@@ -20,7 +24,7 @@ system line: 3/8, then 15/16, then 12/12 after a restart (the 3/8 is unexplained
 line: 16/16. Replay of one captured request: 22/24 without, 24/24 with.
 
 ## Caveats
-- The router plugin (image line, model loading) only acts on provider `llama-primary`.
+- At test time the router plugin (image line, model loading) acted only on `llama-primary`; it now covers `strata` too.
 - Strata cannot sit behind the llama.cpp router: it needs its own service and port.
 - 5 GiB of the 24 GiB card stayed free: a 17 GiB allocation failed and the expert cache shrank.
 - Host RAM: swap filled (7 of 7 GiB) during the 768K run. Strata keeps a ~9 GiB conversation cache.

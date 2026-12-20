@@ -45,6 +45,36 @@ for the build history (Phases 1-13).
 
 ---
 
+## Current setup (2026-12-20)
+
+Day-to-day use on this machine is now **opencode 2.x** with **Qwen4-35B-A3B served by
+Strata**. The rest of this README, and `docs/install.md`, describe the original Zed +
+llama.cpp stack. Its units and scripts are still here and `llama.cpp` still serves the
+other models, but it is no longer the main path.
+
+| Picker name (opencode2) | Model id | Context |
+|---|---|---|
+| Qwen4 1M (Strata), default | `strata/strata-1m` | 1,048,576 |
+| Qwen4 400K, saves RAM (Strata) | `strata/strata-400k` | 393,216 |
+
+Both use Unsloth UD-IQ4_XS on the 7900 XTX. Gemma 4 12B and GLM-4.7-Flash still run through
+the llama.cpp router; titles and embeddings stay on the 5700 XT.
+
+- **Start:** `opencode2` or `opencode2-desktop` (from `configs/opencode2/`).
+- **Switching:** the `2gpu-router` plugin starts `strata@1m` / `strata@400k` (user units,
+  port 8089) or loads a router model, so only one of them holds the big card.
+- **Release the GPUs:** the "Free AI Hardware" launcher (`~/Documents/Scripts/free-ai.sh`,
+  not in this repo) or `llama-shutdown`. The installed `/usr/local/bin/llama-shutdown`
+  stops Strata only after it is reinstalled from `systemd/llama-shutdown`.
+- **Install the Strata side:** `configs/strata/install-strata.sh` (no sudo). It expects
+  Strata Terminal 0.1.85 and, under `/var/lib/ai-models/strata/`, a Python venv and the
+  prepared model files. Strata's `setup.py --family qwen4-35b-a3b --model UD-IQ4_XS
+  --backend hip --gpu 1` produces those; the script does not.
+- **Why Strata, and what is untested:**
+  [`docs/research/strata-vs-llamacpp-2026-12.md`](docs/research/strata-vs-llamacpp-2026-12.md).
+
+---
+
 ## Why this helps with older hardware
 
 The popular local-AI tooling assumes one card. If you have an old GPU
@@ -428,6 +458,8 @@ reachable on `main` but worth knowing about if you derive from this.
 │   ├── llama-shutdown                 polite-shutdown coordinator
 │   └── polkit/10-llama-services.rules template (allowedUsers rendered at install)
 ├── configs/
+│   ├── opencode2/                 opencode 2.x config, launchers, plugins
+│   ├── strata/                    Strata run configs, user unit, install script
 │   ├── opencode/
 │   │   ├── AGENTS.md              global agent rules (also symlinked at repo root)
 │   │   └── opencode.json.template render-at-launch template
